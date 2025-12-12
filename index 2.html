@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSF Buddy - Black Soldier Fly Farming</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF5A5F; /* Warm welcoming red */
+            --secondary: #FF7B7F; /* Medium warm red */
+            --accent: #FF3B40; /* Vibrant red accent */
+            --dark: #B33A3E; /* Deep red for text */
+            --light: #FFF5F5; /* Soft red-white background */
+            --success: #98D8C8; /* Soft mint */
+            --warning: #FFD8B1; /* Peach */
+            --larva-green: #C8E6C9; /* Soft green */
+            --pupa-brown: #E8C4B8; /* Warm tan */
+            --white: #FFFFFF;
+            --glow: 0 0 25px rgba(255, 90, 95, 0.3);
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFEFEF 100%);
+            color: var(--dark);
+            max-width: 400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(255, 90, 95, 0.12);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Warm red wave pattern background */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ff5a5f' fill-opacity='0.06' fill-rule='evenodd'/%3E%3C/svg%3E");
+            z-index: -1;
+        }
+
+        /* Header with BSF Character */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 20px 15px 40px;
+            border-radius: 0 0 40px 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--glow);
+        }
+
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.15' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2.2rem;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text h1 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bsf-icon {
+            font-size: 1.6rem;
+            animation: buzz 2s infinite;
+        }
+
+        @keyframes buzz {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        .character {
+            position: absolute;
+            right: 20px;
+            top: 50px;
+            font-size: 4.5rem;
+            filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.15));
+            animation: bounce 2s infinite;
+            transform-origin: center;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(5deg); }
+            50% { transform: translateY(-20px) rotate(0deg); }
+            75% { transform: translateY(-15px) rotate(-5deg); }
+        }
+
+        /* Malaysia Location Badge */
+        .location-badge {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--accent);
+            padding: 10px 18px;
+            border-radius: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            font-weight: 700;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            background: white;
+            border-radius: 25px;
+            margin: -20px 15px 25px;
+            padding: 8px;
+            box-shadow: 0 10px 30px rgba(255, 90, 95, 0.2);
+            position: relative;
+            z-index: 10;
+            border: 2px solid var(--light);
+        }
+
+        .nav-item {
+            flex: 1;
+            text-align: center;
+            padding: 16px 5px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: var(--dark);
+            font-weight: 700;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 59, 64, 0.4);
+        }
+
+        .nav-icon {
+            font-size: 1.4rem;
+        }
+
+        /* Screen Container */
+        .screen-container {
+            padding: 0 15px 25px;
+            display: none;
+            animation: fadeIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .screen-container.active {
+            display: block;
+        }
+
+        /* Dashboard - Cards */
+        .cute-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(255, 90, 95, 0.1);
+            border: 3px solid transparent;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cute-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 25px 25px 0 0;
+        }
+
+        .cute-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 35px rgba(255, 59, 64, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.25rem;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(255, 59, 64, 0.3);
+        }
+
+        /* Environment Display */
+        .env-display {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .env-item {
+            text-align: center;
+            padding: 20px 15px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--light) 0%, #FFF0F0 100%);
+            border: 2px solid rgba(255, 90, 95, 0.1);
+            transition: all 0.3s;
+        }
+
+        .env-item:hover {
+            border-color: var(--primary);
+            transform: scale(1.03);
+        }
+
+        .env-value {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin: 12px 0;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.05);
+        }
+
+        .temp-optimal { color: var(--success); }
+        .temp-warning { color: var(--warning); }
+        .temp-danger { color: var(--accent); }
+
+        .env-status {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .status-good { background: #E8F5E9; color: var(--success); }
+        .status-ok { background: #FFF3E0; color: var(--warning); }
+        .status-bad { background: #FFEBEE; color: var(--accent); }
+
+        /* Lifecycle Bar - BSF Specific */
+        .lifecycle-container {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 8px 25px rgba(255, 90, 95, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lifecycle-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 25px 25px 0 0;
+        }
+
+        .lifecycle-bar {
+            height: 35px;
+            background: #F8F0F0;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            margin: 20px 0;
+            border: 2px solid rgba(255, 90, 95, 0.1);
+        }
+
+        .lifecycle-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 65%;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .lifecycle-progress::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .lifecycle-stages {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .stage {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            padding-top: 40px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .stage::before {
+            content: "🥚";
+            font-size: 1.8rem;
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 3px solid #FFEFEF;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .stage.larva::before {
+            content: "🐛";
+            background: #FFEFEF;
+            border-color: var(--primary);
+        }
+
+        .stage.prepupa::before {
+            content: "🟤";
+            background: #FFE8E8;
+        }
+
+        .stage.pupa::before {
+            content: "🟫";
+            background: #FFDEDE;
+        }
+
+        .stage.adult::before {
+            content: "🪰";
+            background: #FFD1D1;
+        }
+
+        .stage.active::before {
+            animation: pulse 2s infinite;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 5px rgba(255, 59, 64, 0.2);
+        }
+
+        @keyframes pulse {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.15); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        /* Calculator */
+        .calculator-tabs {
+            display: flex;
+            background: var(--light);
+            border-radius: 18px;
+            padding: 6px;
+            margin-bottom: 25px;
+            border: 2px solid rgba(255, 90, 95, 0.1);
+        }
+
+        .calc-tab {
+            flex: 1;
+            text-align: center;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            color: var(--dark);
+        }
+
+        .calc-tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 59, 64, 0.3);
+            transform: scale(1.05);
+        }
+
+        .calculator-container {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 3px solid #FFF5F5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculator-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        .input-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.05rem;
+        }
+
+        .cute-input {
+            display: flex;
+            border: 2px solid #FFE8E8;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            background: #FFFCFC;
+        }
+
+        .cute-input:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(255, 59, 64, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .cute-input input, .cute-input select {
+            flex: 1;
+            border: none;
+            padding: 18px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            background: transparent;
+            color: var(--dark);
+        }
+
+        .input-unit {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            padding: 18px 22px;
+            font-weight: 800;
+            min-width: 90px;
+            text-align: center;
+        }
+
+        /* Result Display */
+        .result-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            margin-top: 25px;
+            animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px rgba(255, 59, 64, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .result-box::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background: linear-gradient(transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(30deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(30deg) translateX(-100%); }
+            100% { transform: rotate(30deg) translateX(100%); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-label {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+        }
+
+        /* Waste Screen - Updated for 5 options */
+        .waste-types {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .waste-types-5 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .waste-types-5 .waste-card:nth-child(5) {
+            grid-column: span 2;
+            max-width: 50%;
+            justify-self: center;
+        }
+
+        .waste-card {
+            background: white;
+            border-radius: 22px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .waste-card.active {
+            border-color: var(--accent);
+            background: #FFF5F5;
+            transform: scale(1.08);
+            box-shadow: 0 15px 30px rgba(255, 59, 64, 0.15);
+        }
+
+        .waste-emoji {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(3px 3px 0px rgba(0,0,0,0.1));
+        }
+
+        .waste-card:nth-child(1) .waste-emoji { color: #FF5A5F; }
+        .waste-card:nth-child(2) .waste-emoji { color: #FF7B7F; }
+        .waste-card:nth-child(3) .waste-emoji { color: #E8C4B8; }
+        .waste-card:nth-child(4) .waste-emoji { color: #98D8C8; }
+        .waste-card:nth-child(5) .waste-emoji { color: #FFD700; }
+
+        /* Guide Screen */
+        .guide-item {
+            background: white;
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .guide-item:hover {
+            border-color: var(--accent);
+            transform: translateX(8px);
+            box-shadow: 0 10px 25px rgba(255, 59, 64, 0.1);
+        }
+
+        .guide-check {
+            width: 35px;
+            height: 35px;
+            border: 3px solid #FFE8E8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s;
+            background: #FFFCFC;
+        }
+
+        .guide-check.checked {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-color: var(--accent);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(255, 59, 64, 0.3);
+        }
+
+        .guide-content h3 {
+            color: var(--dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 22px 30px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 25px;
+            box-shadow: 0 10px 25px rgba(255, 59, 64, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .action-btn::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background: linear-gradient(transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(30deg);
+            animation: shimmer 3s infinite;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(255, 59, 64, 0.4);
+        }
+
+        /* Achievement Badges */
+        .badges-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #FFF5F5 0%, #FFEFEF 100%);
+            border-radius: 18px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 2px solid rgba(255, 90, 95, 0.2);
+            transition: all 0.3s;
+        }
+
+        .badge:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .badge-icon {
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        /* Conversion Info */
+        .conversion-info {
+            background: #FFF0F0;
+            border-radius: 15px;
+            padding: 18px;
+            margin-top: 18px;
+            font-size: 0.95rem;
+            border-left: 5px solid var(--accent);
+        }
+
+        .conversion-info ul {
+            margin-left: 22px;
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: var(--dark);
+            font-size: 0.85rem;
+            opacity: 0.8;
+            font-weight: 600;
+            border-top: 2px solid #FFEFEF;
+            margin-top: 10px;
+        }
+
+        /* BSF Icon Animation */
+        @keyframes iconGlow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(255, 90, 95, 0.7)); }
+            50% { filter: drop-shadow(0 0 15px rgba(255, 90, 95, 0.9)); }
+        }
+
+        .icon-animation {
+            animation: iconGlow 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Malaysia Location -->
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-fly icon-animation"></i>
+                </div>
+                <div class="logo-text">
+                    <h1><span class="bsf-icon">🪰</span> BSF Buddy</h1>
+                    <p>Black Soldier Fly Farming Assistant</p>
+                </div>
+            </div>
+            <div class="character">
+                🥚🐛🪰
+            </div>
+        </div>
+        
+        <div class="location-badge">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Kuala Lumpur, Malaysia</span>
+            <i class="fas fa-flag"></i>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+        <div class="nav-item active" data-screen="dashboard">
+            <i class="fas fa-home nav-icon"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" data-screen="environment">
+            <i class="fas fa-cloud-sun nav-icon"></i>
+            <span>Climate</span>
+        </div>
+        <div class="nav-item" data-screen="calculator">
+            <i class="fas fa-calculator nav-icon"></i>
+            <span>Calculator</span>
+        </div>
+        <div class="nav-item" data-screen="waste">
+            <i class="fas fa-recycle nav-icon"></i>
+            <span>Waste</span>
+        </div>
+        <div class="nav-item" data-screen="guide">
+            <i class="fas fa-book nav-icon"></i>
+            <span>Guide</span>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard" class="screen-container active">
+        <div class="cute-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <span>BSF Farm Health</span>
+                </div>
+                <div class="status-good env-status">Optimal</div>
+            </div>
+            
+            <div class="env-display">
+                <div class="env-item">
+                    <div><i class="fas fa-thermometer-full"></i> Temperature</div>
+                    <div class="env-value temp-optimal">30°C</div>
+                    <div class="status-good env-status">Ideal Range</div>
+                </div>
+                <div class="env-item">
+                    <div><i class="fas fa-tint"></i> Humidity</div>
+                    <div class="env-value temp-optimal">65%</div>
+                    <div class="status-good env-status">Perfect</div>
+                </div>
+            </div>
+            
+            <div class="conversion-info">
+                <strong><i class="fas fa-exchange-alt"></i> Current Conversion Rate</strong>
+                <p>1 kg larvae is processing ≈ 12 kg waste this week</p>
+            </div>
+        </div>
+
+        <div class="lifecycle-container">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <span>BSF Lifecycle Progress</span>
+                </div>
+                <span style="font-weight: 800; color: var(--accent); font-size: 1.1rem;">Day 14/21</span>
+            </div>
+            
+            <div class="lifecycle-bar">
+                <div class="lifecycle-progress" id="lifecycle-progress"></div>
+            </div>
+            
+            <div class="lifecycle-stages">
+                <div class="stage">
+                    Egg (1-4 days)
+                </div>
+                <div class="stage larva active">
+                    Larva (14-21 days)
+                </div>
+                <div class="stage prepupa">
+                    Prepupa (1-2 days)
+                </div>
+                <div class="stage pupa">
+                    Pupa (7-14 days)
+                </div>
+                <div class="stage adult">
+                    Adult (5-8 days)
+                </div>
+            </div>
+        </div>
+
+        <div class="cute-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <span>Today's Tasks</span>
+                </div>
+            </div>
+            
+            <div class="guide-item" onclick="showTip('feeding-tip')">
+                <div class="guide-check checked"><i class="fas fa-check"></i></div>
+                <div class="guide-content">
+                    <h3><i class="fas fa-utensils"></i> Morning Feeding</h3>
+                    <p>Add 2kg fruit waste to larvae bin</p>
+                </div>
+            </div>
+            
+            <div class="guide-item" onclick="showTip('moisture-tip')">
+                <div class="guide-check"><i class="fas fa-check"></i></div>
+                <div class="guide-content">
+                    <h3><i class="fas fa-tint"></i> Moisture Check</h3>
+                    <p>Monitor humidity - add dry bedding if >70%</p>
+                </div>
+            </div>
+            
+            <div class="guide-item" onclick="showTip('harvest-tip')">
+                <div class="guide-check"><i class="fas fa-check"></i></div>
+                <div class="guide-content">
+                    <h3><i class="fas fa-boxes"></i> Harvest Prep</h3>
+                    <p>Prepare containers for frass collection</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="badges-container">
+            <div class="badge">
+                <i class="fas fa-medal badge-icon"></i>
+                <span>10-Day Streak</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-leaf badge-icon"></i>
+                <span>25kg Waste Recycled</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-seedling badge-icon"></i>
+                <span>8kg Frass Produced</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Environment Screen -->
+    <div id="environment" class="screen-container">
+        <div class="cute-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <span>Malaysia Climate Guide</span>
+                </div>
+            </div>
+            
+            <div class="env-display">
+                <div class="env-item">
+                    <div>Optimal Temp</div>
+                    <div class="env-value" style="color: var(--success);">25-32°C</div>
+                    <div>Larvae thrive best</div>
+                </div>
+                <div class="env-item">
+                    <div>Optimal Humidity</div>
+                    <div class="env-value" style="color: var(--success);">60-70%</div>
+                    <div>Prevent mold/fungus</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 20px; background: #FFF0F0; border-radius: 15px; border-left: 5px solid var(--accent);">
+                <h4 style="color: var(--accent); margin-bottom: 12px; font-size: 1.1rem;">
+                    <i class="fas fa-lightbulb"></i> Tropical Climate Tips
+                </h4>
+                <p>In Malaysia's climate, focus on ventilation. Use coconut husk for bedding to absorb excess moisture naturally. Shade bins during hottest hours (12pm-3pm).</p>
+            </div>
+        </div>
+
+        <div class="cute-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span>Weekly Climate Forecast</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding: 25px;">
+                <div style="display: inline-block; padding: 25px; background: linear-gradient(135deg, #FFF5F5 0%, #FFEFEF 100%); border-radius: 20px; width: 100%; border: 3px solid rgba(255, 90, 95, 0.1);">
+                    <div style="font-size: 3.5rem; color: var(--accent); margin-bottom: 15px; filter: drop-shadow(3px 3px 0px rgba(0,0,0,0.1));">
+                        <i class="fas fa-cloud-sun-rain"></i>
+                    </div>
+                    <div style="font-weight: 800; margin-top: 15px; color: var(--dark); font-size: 1.2rem;">Increased Humidity Expected</div>
+                    <p style="margin-top: 12px; color: var(--dark);">Rain expected Wednesday-Friday. Reduce food waste moisture.</p>
+                    <div style="margin-top: 20px; display: flex; justify-content: space-around;">
+                        <div>
+                            <div style="font-weight: 800; color: var(--dark);">Wed</div>
+                            <div style="color: var(--accent); font-weight: 800;">85% RH</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: 800; color: var(--dark);">Thu</div>
+                            <div style="color: var(--accent); font-weight: 800;">88% RH</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: 800; color: var(--dark);">Fri</div>
+                            <div style="color: var(--accent); font-weight: 800;">82% RH</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calculator Screen -->
+    <div id="calculator" class="screen-container">
+        <div class="calculator-tabs">
+            <div class="calc-tab active" data-calc="eggs">Egg to Larvae</div>
+            <div class="calc-tab" data-calc="waste">Waste to Frass</div>
+        </div>
+
+        <!-- Eggs to Larvae Calculator -->
+        <div id="eggs-calc" class="calculator-container">
+            <h2 style="color: var(--accent); margin-bottom: 25px; text-align: center; font-size: 1.5rem;">
+                <i class="fas fa-egg"></i> Egg to Larvae Calculator
+            </h2>
+            
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-weight" style="color: var(--larva-green);"></i>
+                    <span>Egg Quantity</span>
+                </div>
+                <div class="cute-input">
+                    <input type="number" id="egg-quantity" value="1" min="0.1" max="100" step="0.1">
+                    <div class="input-unit">grams</div>
+                </div>
+                <div style="font-size: 0.9rem; color: var(--dark); margin-top: 8px; padding-left: 5px;">
+                    <i class="fas fa-info-circle" style="color: var(--primary);"></i> 1 gram contains ≈ 20,000 BSF eggs
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-percentage" style="color: var(--primary);"></i>
+                    <span>Expected Survival Rate</span>
+                </div>
+                <div class="cute-input">
+                    <select id="survival-rate">
+                        <option value="0.85">High (85%) - Ideal conditions</option>
+                        <option value="0.70" selected>Medium (70%) - Normal conditions</option>
+                        <option value="0.50">Low (50%) - Challenging conditions</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="conversion-info">
+                <strong>Conversion Rate: 1g eggs → 3kg larvae → 3kg frass</strong>
+                <p>Based on your local Malaysia climate, expect these yields</p>
+            </div>
+
+            <button class="action-btn" id="calculate-yield">
+                <i class="fas fa-calculator"></i> Calculate Production
+            </button>
+
+            <div class="result-box" id="yield-result">
+                <div class="result-label">Estimated Larvae Production</div>
+                <div class="result-value">2.1 kg</div>
+                <div style="font-size: 1rem; opacity: 0.95; margin-top: 8px;">
+                    From 1g eggs at 70% survival
+                </div>
+            </div>
+        </div>
+
+        <!-- Waste to Frass Calculator -->
+        <div id="waste-calc" class="calculator-container" style="display: none;">
+            <h2 style="color: var(--primary); margin-bottom: 25px; text-align: center; font-size: 1.5rem;">
+                <i class="fas fa-leaf"></i> Waste to Frass Calculator
+            </h2>
+            
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-weight" style="color: var(--larva-green);"></i>
+                    <span>Larvae Weight</span>
+                </div>
+                <div class="cute-input">
+                    <input type="number" id="larvae-weight" value="1" min="0.1" max="100" step="0.1">
+                    <div class="input-unit">kilograms</div>
+                </div>
+                <div style="font-size: 0.9rem; color: var(--dark); margin-top: 8px; padding-left: 5px;">
+                    <i class="fas fa-info-circle" style="color: var(--primary);"></i> Current larvae in your farm
+                </div>
+            </div>
+
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-trash" style="color: var(--pupa-brown);"></i>
+                    <span>Waste Type</span>
+                </div>
+                <div class="cute-input">
+                    <select id="waste-type">
+                        <option value="12">Food waste (12:1 ratio)</option>
+                        <option value="10">Agricultural waste (10:1 ratio)</option>
+                        <option value="8">Manure (8:1 ratio)</option>
+                        <option value="15">Soybean waste (15:1 ratio)</option>
+                    </select>
+                </div>
+                <div style="font-size: 0.9rem; color: var(--dark); margin-top: 8px; padding-left: 5px;">
+                    <i class="fas fa-info-circle" style="color: var(--primary);"></i> Ratio: kg waste consumed per kg larvae
+                </div>
+            </div>
+
+            <div class="conversion-info">
+                <strong>BSF Conversion: 1kg larvae consumes 8-15kg waste in lifecycle</strong>
+                <ul>
+                    <li>Produces ≈ 1kg frass (fertilizer)</li>
+                    <li>Produces ≈ 0.3kg prepupae (animal feed)</li>
+                    <li><strong>Soybean waste:</strong> High protein content, excellent for larvae growth</li>
+                </ul>
+            </div>
+
+            <button class="action-btn" id="calculate-waste">
+                <i class="fas fa-leaf"></i> Calculate Waste Processing
+            </button>
+
+            <div class="result-box" style="background: linear-gradient(135deg, var(--pupa-brown) 0%, #D8B0A5 100%);">
+                <div class="result-label">Waste Processing Capacity</div>
+                <div class="result-value" id="waste-result">12 kg</div>
+                <div style="font-size: 1rem; opacity: 0.95; margin-top: 8px;">
+                    Will produce ≈ 1kg frass fertilizer
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Waste Screen with 5 Options -->
+    <div id="waste" class="screen-container">
+        <div class="cute-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <span>Waste Feeding Guide</span>
+                </div>
+            </div>
+            
+            <div class="waste-types waste-types-5">
+                <div class="waste-card active" data-waste="fruit">
+                    <div class="waste-emoji">🍎</div>
+                    <h3>Fruit Waste</h3>
+                    <p>High moisture, feed less</p>
+                    <div style="font-size: 0.9rem; color: #FF5A5F; font-weight: 700;">
+                        <i class="fas fa-tint"></i> 80% water
+                    </div>
+                </div>
+                <div class="waste-card" data-waste="vegetable">
+                    <div class="waste-emoji">🥦</div>
+                    <h3>Vegetable</h3>
+                    <p>Good nutrition</p>
+                    <div style="font-size: 0.9rem; color: #FF7B7F; font-weight: 700;">
+                        <i class="fas fa-star"></i> Best balance
+                    </div>
+                </div>
+                <div class="waste-card" data-waste="grain">
+                    <div class="waste-emoji">🌾</div>
+                    <h3>Grain Waste</h3>
+                    <p>Low moisture</p>
+                    <div style="font-size: 0.9rem; color: #E8C4B8; font-weight: 700;">
+                        <i class="fas fa-weight"></i> Add water
+                    </div>
+                </div>
+                <div class="waste-card" data-waste="mixed">
+                    <div class="waste-emoji">🥗</div>
+                    <h3>Mixed Waste</h3>
+                    <p>Most common</p>
+                    <div style="font-size: 0.9rem; color: #98D8C8; font-weight: 700;">
+                        <i class="fas fa-balance-scale"></i> Monitor moisture
+                    </div>
+                </div>
+                <div class="waste-card" data-waste="soybean">
+                    <div class="waste-emoji">🟡</div>
+                    <h3>Soybean Waste</h3>
+                    <p>Clean, high protein</p>
+                    <div style="font-size: 0.9rem; color: #FFD700; font-weight: 700;">
+                        <i class="fas fa-seedling"></i> Premium feed
+                    </div>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-weight-hanging"></i>
+                    <span>Amount to Feed Today</span>
+                </div>
+                <div class="cute-input">
+                    <input type="number" id="feed-amount" value="2" min="0.1" max="50" step="0.1">
+                    <div class="input-unit">kilograms</div>
+                </div>
+                <div style="font-size: 0.9rem; color: var(--dark); margin-top: 8px; padding-left: 5px;">
+                    <i class="fas fa-info-circle" style="color: var(--primary);"></i> Based on 1kg larvae consuming 0.5-1kg daily
+                </div>
+            </div>
+            
+            <button class="action-btn" id="log-feeding">
+                <i class="fas fa-check-circle"></i> Log Today's Feeding
+            </button>
+        </div>
+
+        <div class="cute-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <span>This Week's Feeding Log</span>
+                </div>
+            </div>
+            
+            <div style="max-height: 220px; overflow-y: auto; padding-right: 5px;">
+                <div class="guide-item">
+                    <div class="guide-check checked"><i class="fas fa-check"></i></div>
+                    <div class="guide-content">
+                        <h3>Today, 08:30 AM</h3>
+                        <p>2.0kg Mixed fruit/vegetable waste</p>
+                    </div>
+                </div>
+                <div class="guide-item">
+                    <div class="guide-check checked"><i class="fas fa-check"></i></div>
+                    <div class="guide-content">
+                        <h3>Yesterday, 09:00 AM</h3>
+                        <p>1.8kg Vegetable scraps</p>
+                    </div>
+                </div>
+                <div class="guide-item">
+                    <div class="guide-check checked"><i class="fas fa-check"></i></div>
+                    <div class="guide-content">
+                        <h3>Mar 14, 08:45 AM</h3>
+                        <p>2.2kg Mixed waste (wet)</p>
+                    </div>
+                </div>
+                <div class="guide-item">
+                    <div class="guide-check checked"><i class="fas fa-check"></i></div>
+                    <div class="guide-content">
+                        <h3>Mar 13, 09:15 AM</h3>
+                        <p>1.5kg Soybean waste</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="conversion-info" style="margin-top: 20px;">
+                <strong>Weekly Total: 7.5kg waste processed</strong>
+                <p>Estimated frass production: 0.6kg | Larvae growth: +15%</p>
+                <p><strong>Soybean waste benefit:</strong> Higher protein leads to faster larvae growth</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guide Screen -->
+    <div id="guide" class="screen-container">
+        <div class="cute-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span>BSF Farming Guide</span>
+                </div>
+            </div>
+            
+            <div class="guide-item" onclick="toggleTip(this)">
+                <div class="guide-check" id="guide-1"><i class="fas fa-check"></i></div>
+                <div class="guide-content">
+                    <h3><i class="fas fa-temperature-high"></i> Temperature Control</h3>
+                    <p>Maintain 25-32°C for optimal growth</p>
+                </div>
+            </div>
+            
+            <div class="guide-item" onclick="toggleTip(this)">
+                <div class="guide-check" id="guide-2"><i class="fas fa-check"></i></div>
+                <div class="guide-content">
+                    <h3><i class="fas fa-tint"></i> Moisture Management</h3>
+                    <p>Keep humidity 60-70%, use dry bedding</p>
+                </div>
+            </div>
+            
+            <div class="guide-item" onclick="toggleTip(this)">
+                <div class="guide-check" id="guide-3"></div>
+                <div class="guide-content">
+                    <h3><i class="fas fa-utensils"></i> Daily Feeding</h3>
+                    <p>Feed larvae 0.5-1x their weight daily</p>
+                </div>
+            </div>
+            
+            <div class="guide-item" onclick="toggleTip(this)">
+                <div class="guide-check" id="guide-4"></div>
+                <div class="guide-content">
+                    <h3><i class="fas fa-box-open"></i> Harvest Timing</h3>
+                    <p>Harvest at day 18-21 when larvae stop eating</p>
+                </div>
+            </div>
+            
+            <div class="guide-item" onclick="toggleTip(this)">
+                <div class="guide-check" id="guide-5"></div>
+                <div class="guide-content">
+                    <h3><i class="fas fa-vial"></i> Frass Collection</h3>
+                    <p>Sieve frass every 7-10 days for fertilizer</p>
+                </div>
+            </div>
+            
+            <button class="action-btn" onclick="completeGuide()">
+                <i class="fas fa-trophy"></i> Complete Daily Guide
+            </button>
+        </div>
+
+        <div class="cute-card">
+            <div class="card-header">
+                <div class="card-title">
+                    <div class="card-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <span>Your BSF Achievements</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding: 25px;">
+                <div style="font-size: 4.5rem; color: var(--accent); filter: drop-shadow(3px 3px 0px rgba(0,0,0,0.1));">
+                    🏆
+                </div>
+                <div style="font-weight: 800; font-size: 1.3rem; margin-top: 15px; color: var(--dark);">
+                    Master BSF Farmer
+                </div>
+                <p style="margin-top: 12px; color: var(--dark);">
+                    You've successfully recycled 25kg organic waste!
+                </p>
+                
+                <div style="display: flex; justify-content: space-around; margin-top: 25px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.2rem; color: var(--primary); filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.1));">🥚</div>
+                        <div style="font-weight: 800; color: var(--dark); margin-top: 5px;">3g</div>
+                        <div style="font-size: 0.85rem; color: var(--dark); opacity: 0.8;">Eggs hatched</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.2rem; color: var(--larva-green); filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.1));">🐛</div>
+                        <div style="font-weight: 800; color: var(--dark); margin-top: 5px;">8kg</div>
+                        <div style="font-size: 0.85rem; color: var(--dark); opacity: 0.8;">Larvae produced</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2.2rem; color: var(--pupa-brown); filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.1));">🪰</div>
+                        <div style="font-weight: 800; color: var(--dark); margin-top: 5px;">1.2kg</div>
+                        <div style="font-size: 0.85rem; color: var(--dark); opacity: 0.8;">Prepupae harvested</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        BSF Buddy © 2024 | Black Soldier Fly Farming Made Easy!
+    </div>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const screenId = item.getAttribute('data-screen');
+                
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                
+                document.querySelectorAll('.screen-container').forEach(screen => {
+                    screen.classList.remove('active');
+                    if (screen.id === screenId) screen.classList.add('active');
+                });
+                
+                // Switch calculator tabs when needed
+                if (screenId === 'calculator') {
+                    document.getElementById('eggs-calc').style.display = 'block';
+                    document.getElementById('waste-calc').style.display = 'none';
+                }
+            });
+        });
+
+        // Calculator Tabs
+        document.querySelectorAll('.calc-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const calcType = tab.getAttribute('data-calc');
+                document.getElementById('eggs-calc').style.display = calcType === 'eggs' ? 'block' : 'none';
+                document.getElementById('waste-calc').style.display = calcType === 'waste' ? 'block' : 'none';
+                
+                // Recalculate when switching tabs
+                if (calcType === 'eggs') calculateYield();
+                if (calcType === 'waste') calculateWasteProcessing();
+            });
+        });
+
+        // Egg to Larvae Calculator
+        const eggInput = document.getElementById('egg-quantity');
+        const survivalSelect = document.getElementById('survival-rate');
+        const yieldResult = document.getElementById('yield-result');
+        
+        function calculateYield() {
+            const eggGrams = parseFloat(eggInput.value) || 1;
+            const survivalRate = parseFloat(survivalSelect.value) || 0.7;
+            
+            // ACCURATE CONVERSION: 1g eggs = 3kg larvae at 100% survival
+            const baseLarvaeKg = eggGrams * 3; // kg at 100% survival
+            const actualLarvaeKg = (baseLarvaeKg * survivalRate).toFixed(2);
+            
+            // Calculate frass production (same as larvae weight) - 1:1 conversion
+            const frassKg = actualLarvaeKg;
+            
+            yieldResult.innerHTML = `
+                <div class="result-label">Estimated Production</div>
+                <div class="result-value">${actualLarvaeKg} kg</div>
+                <div style="font-size: 1rem; opacity: 0.95; margin-top: 8px; margin-bottom: 5px;">
+                    Larvae from ${eggGrams}g eggs
+                </div>
+                <div style="font-size: 1rem; opacity: 0.95;">
+                    Will produce ≈ ${frassKg}kg frass fertilizer
+                </div>
+            `;
+        }
+        
+        document.getElementById('calculate-yield').addEventListener('click', calculateYield);
+        eggInput.addEventListener('input', calculateYield);
+        survivalSelect.addEventListener('change', calculateYield);
+
+        // Waste to Frass Calculator
+        const larvaeWeightInput = document.getElementById('larvae-weight');
+        const wasteTypeSelect = document.getElementById('waste-type');
+        const wasteResult = document.getElementById('waste-result');
+        
+        function calculateWasteProcessing() {
+            const larvaeWeight = parseFloat(larvaeWeightInput.value) || 1;
+            const wasteRatio = parseFloat(wasteTypeSelect.value) || 12;
+            
+            // ACCURATE CALCULATION: 1kg larvae consumes waste based on type
+            const wasteCapacity = (larvaeWeight * wasteRatio).toFixed(1);
+            
+            // Frass production is approximately 1:1 with larvae weight (1kg larvae = 1kg frass)
+            const frassProduction = larvaeWeight.toFixed(1);
+            
+            wasteResult.textContent = `${wasteCapacity} kg`;
+            
+            // Update the result description
+            document.querySelector('#waste-calc .result-box').innerHTML = `
+                <div class="result-label">Waste Processing Capacity</div>
+                <div class="result-value">${wasteCapacity} kg</div>
+                <div style="font-size: 1rem; opacity: 0.95; margin-top: 8px;">
+                    Will produce ≈ ${frassProduction}kg frass fertilizer
+                </div>
+            `;
+        }
+        
+        document.getElementById('calculate-waste').addEventListener('click', calculateWasteProcessing);
+        larvaeWeightInput.addEventListener('input', calculateWasteProcessing);
+        wasteTypeSelect.addEventListener('change', calculateWasteProcessing);
+
+        // Waste Selection
+        document.querySelectorAll('.waste-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.waste-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                
+                // Update waste type in calculator if open
+                const wasteType = card.getAttribute('data-waste');
+                const typeNames = {
+                    'fruit': 'Food waste (12:1 ratio)',
+                    'vegetable': 'Food waste (12:1 ratio)',
+                    'grain': 'Agricultural waste (10:1 ratio)',
+                    'mixed': 'Food waste (12:1 ratio)',
+                    'soybean': 'Soybean waste (15:1 ratio)'
+                };
+                
+                if (typeNames[wasteType]) {
+                    const wasteSelect = document.getElementById('waste-type');
+                    Array.from(wasteSelect.options).forEach(option => {
+                        if (option.text === typeNames[wasteType]) {
+                            wasteSelect.value = option.value;
+                            calculateWasteProcessing();
+                        }
+                    });
+                }
+            });
+        });
+
+        // Log Feeding
+        document.getElementById('log-feeding').addEventListener('click', () => {
+            const wasteType = document.querySelector('.waste-card.active').getAttribute('data-waste');
+            const amount = document.getElementById('feed-amount').value;
+            const typeNames = {
+                'fruit': 'Fruit Waste',
+                'vegetable': 'Vegetable Waste',
+                'grain': 'Grain Waste',
+                'mixed': 'Mixed Waste',
+                'soybean': 'Soybean Waste'
+            };
+            
+            // Show a fancy red alert
+            const alertBox = document.createElement('div');
+            alertBox.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+                color: white;
+                padding: 25px 35px;
+                border-radius: 25px;
+                font-weight: 800;
+                font-size: 1.2rem;
+                box-shadow: 0 15px 40px rgba(255, 59, 64, 0.4);
+                z-index: 1000;
+                text-align: center;
+                border: 3px solid white;
+                animation: fadeIn 0.3s;
+            `;
+            alertBox.innerHTML = `
+                <div style="font-size: 3rem; margin-bottom: 15px;">✅</div>
+                <div>Successfully logged ${amount}kg of ${typeNames[wasteType]}!</div>
+                <div style="font-size: 0.9rem; opacity: 0.9; margin-top: 10px;">Added to feeding history</div>
+                ${wasteType === 'soybean' ? '<div style="font-size: 0.9rem; opacity: 0.9; margin-top: 5px; color: #FFD700;">Premium feed for optimal growth!</div>' : ''}
+            `;
+            document.body.appendChild(alertBox);
+            
+            setTimeout(() => {
+                alertBox.style.opacity = '0';
+                alertBox.style.transform = 'translate(-50%, -50%) scale(0.9)';
+                setTimeout(() => document.body.removeChild(alertBox), 300);
+            }, 2000);
+            
+            document.getElementById('feed-amount').value = '2';
+        });
+
+        // Guide Checklist
+        function toggleTip(item) {
+            const checkBox = item.querySelector('.guide-check');
+            checkBox.classList.toggle('checked');
+            
+            // Add a subtle red glow effect
+            if (checkBox.classList.contains('checked')) {
+                checkBox.style.animation = 'pulse 0.5s';
+                setTimeout(() => checkBox.style.animation = '', 500);
+            }
+        }
+        
+        function completeGuide() {
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`guide-${i}`).classList.add('checked');
+            }
+            
+            // Show red celebration
+            const celebration = document.createElement('div');
+            celebration.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(255, 90, 95, 0.9);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                z-index: 2000;
+                animation: fadeIn 0.5s;
+            `;
+            celebration.innerHTML = `
+                <div style="font-size: 5rem; animation: bounce 1s infinite; margin-bottom: 20px;">🎉</div>
+                <div style="color: white; font-size: 2rem; font-weight: 800; margin-bottom: 10px;">Daily Guide Complete!</div>
+                <div style="color: white; font-size: 1.2rem; opacity: 0.9;">You earned 100 BSF Points!</div>
+                <div style="margin-top: 40px; color: white; font-size: 0.9rem; opacity: 0.8;">(Click anywhere to close)</div>
+            `;
+            document.body.appendChild(celebration);
+            
+            celebration.addEventListener('click', () => {
+                celebration.style.opacity = '0';
+                setTimeout(() => document.body.removeChild(celebration), 300);
+            });
+            
+            // Reset after 5 seconds (keep first two checked)
+            setTimeout(() => {
+                for (let i = 3; i <= 5; i++) {
+                    document.getElementById(`guide-${i}`).classList.remove('checked');
+                }
+            }, 5000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate lifecycle bar
+            setTimeout(() => {
+                document.getElementById('lifecycle-progress').style.width = '65%';
+            }, 500);
+            
+            // Calculate initial values
+            calculateYield();
+            calculateWasteProcessing();
+            
+            // Add floating animations
+            document.querySelectorAll('.cute-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.style.animation = 'fadeIn 0.5s forwards';
+            });
+            
+            // Set today's date in logs
+            const today = new Date();
+            const options = { month: 'short', day: 'numeric' };
+            const dateString = today.toLocaleDateString('en-US', options);
+            
+            // Update today's log entry
+            const todayLog = document.querySelector('.guide-item:first-child h3');
+            if (todayLog) {
+                todayLog.textContent = `Today, ${dateString}`;
+            }
+            
+            // Add a subtle red shimmer to the header
+            const header = document.querySelector('.header');
+            setInterval(() => {
+                header.style.boxShadow = '0 0 30px rgba(255, 90, 95, 0.6)';
+                setTimeout(() => {
+                    header.style.boxShadow = 'var(--glow)';
+                }, 1000);
+            }, 3000);
+        });
+        
+        // Show tips
+        function showTip(tipId) {
+            const tips = {
+                'feeding-tip': 'BSF larvae eat 0.5-1x their body weight daily. In Malaysia\'s heat, feed in early morning or late afternoon.',
+                'moisture-tip': 'Optimal moisture is 60-70%. If waste is too wet, add dry bedding like coconut husk or sawdust.',
+                'harvest-tip': 'Harvest prepupae when they turn dark and stop eating (usually day 18-21). Self-harvesting ramps help separate them.'
+            };
+            
+            // Create a red tip box
+            const tipBox = document.createElement('div');
+            tipBox.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+                color: white;
+                padding: 25px;
+                border-radius: 25px;
+                font-weight: 600;
+                font-size: 1rem;
+                box-shadow: 0 15px 40px rgba(255, 59, 64, 0.4);
+                z-index: 1000;
+                text-align: center;
+                border: 3px solid white;
+                animation: fadeIn 0.3s;
+                max-width: 350px;
+                width: 90%;
+            `;
+            tipBox.innerHTML = `
+                <div style="font-size: 3rem; margin-bottom: 15px;">💡</div>
+                <div style="margin-bottom: 15px; font-weight: 800;">BSF Tip</div>
+                <div>${tips[tipId]}</div>
+                <div style="margin-top: 20px; font-size: 0.9rem; opacity: 0.9;">(Click to close)</div>
+            `;
+            document.body.appendChild(tipBox);
+            
+            tipBox.addEventListener('click', () => {
+                tipBox.style.opacity = '0';
+                tipBox.style.transform = 'translate(-50%, -50%) scale(0.9)';
+                setTimeout(() => document.body.removeChild(tipBox), 300);
+            });
+        }
+    </script>
+</body>
+</html>
